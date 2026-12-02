@@ -65,6 +65,7 @@ type UserSettingsPanelProps = {
 export function UserSettingsPanel({ open, onOpenChange, user, onChange }: UserSettingsPanelProps) {
   const intl = useIntl();
   const { locale, setLocale } = useLocale();
+  const linkAi = locale === "zh-CN" ? "https://www.linkai.work" : "https://www.linkai.work/en";
   const [draft, setDraft] = useState(user.name);
   const [message, setMessage] = useState<string | null>(null);
   const [profilesVersion, setProfilesVersion] = useState(0);
@@ -275,6 +276,10 @@ export function UserSettingsPanel({ open, onOpenChange, user, onChange }: UserSe
               {intl.formatMessage({ id: 'user.settings.clearData' })}
             </Button>
           </div>
+          <nav className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-muted-foreground">
+            <a className="hover:underline" href={`${linkAi}/parti`} target="_blank" rel="noopener">{locale === "zh-CN" ? "了解 Parti" : "About Parti"}</a>
+            <a className="hover:underline" href={linkAi} target="_blank" rel="noopener">Link AI</a>
+          </nav>
         </div>
       </SheetContent>
       <TransportProfilesDialog
